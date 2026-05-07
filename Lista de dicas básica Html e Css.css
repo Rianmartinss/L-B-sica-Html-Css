@@ -1,0 +1,255 @@
+/* ===================================================================
+   CHEAT SHEET HTML & CSS - Estilo limpo pra consulta rápida
+   =================================================================== */
+
+/* ---------- RESET ---------- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --azul: #2563eb;
+    --verde: #059669;
+    --laranja: #ea580c;
+    --roxo: #7c3aed;
+    --fundo: #f1f5f9;
+    --branco: #ffffff;
+    --texto: #1e293b;
+    --texto-claro: #64748b;
+    --borda: #e2e8f0;
+    --codigo-fundo: #0f172a;
+    --codigo-texto: #e2e8f0;
+    --sombra: 0 1px 3px rgba(0,0,0,0.08);
+    --arredondar: 10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a { text-decoration: none; }
+
+/* ---------- TOPO ---------- */
+.topo {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    color: var(--branco);
+    padding: 3rem 0;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.topo h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.topo h1 i { color: var(--laranja); margin-right: 0.5rem; }
+
+.topo p {
+    color: #94a3b8;
+    font-size: 1.1rem;
+}
+
+/* ---------- DIVISORES DE SEÇÃO ---------- */
+.divisor {
+    font-size: 1.6rem;
+    margin: 3rem 0 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--borda);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.divisor .fa-html5 { color: #e44d26; }
+.divisor .fa-css3-alt { color: #2563eb; }
+.divisor .fa-star { color: #f59e0b; }
+
+/* ---------- GRID DE CARDS ---------- */
+.cheatsheet {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+    /* auto-fit + minmax = responsivo sem @media. Cards se adaptam sozinhos */
+    gap: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+/* ---------- CARD ---------- */
+.card {
+    background: var(--branco);
+    border-radius: var(--arredondar);
+    padding: 1.5rem;
+    box-shadow: var(--sombra);
+    border-left: 4px solid var(--azul);
+    /* Borda colorida só na esquerda: detalhe visual */
+}
+
+.card:nth-child(4n+1) { border-left-color: var(--azul); }
+.card:nth-child(4n+2) { border-left-color: var(--verde); }
+.card:nth-child(4n+3) { border-left-color: var(--laranja); }
+.card:nth-child(4n+4) { border-left-color: var(--roxo); }
+
+.card h3 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--texto-claro);
+    margin-bottom: 0.8rem;
+}
+
+/* ---------- BLOCO DE CÓDIGO ---------- */
+.card pre {
+    background: var(--codigo-fundo);
+    color: var(--codigo-texto);
+    padding: 1rem;
+    border-radius: 6px;
+    overflow-x: auto;   /* Scroll horizontal se o código for muito largo */
+    font-size: 0.82rem;
+    line-height: 1.7;
+    margin-bottom: 0.5rem;
+    font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+}
+
+/* ---------- TABELA ---------- */
+.card table {
+    width: 100%;
+    border-collapse: collapse; /* Remove espaços entre bordas das células */
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.card table td {
+    padding: 0.5rem 0.4rem;
+    border-bottom: 1px solid var(--borda);
+    vertical-align: top;
+}
+
+.card table td:first-child {
+    white-space: nowrap;  /* Impede quebra de linha nos nomes das tags */
+    font-weight: 600;
+    color: var(--azul);
+    padding-right: 0.8rem;
+}
+
+/* ---------- LEGENDA ---------- */
+.legenda {
+    font-size: 0.8rem;
+    color: var(--texto-claro);
+    font-style: italic;
+    padding: 0.3rem 0.5rem;
+    background: #f8fafc;
+    border-radius: 4px;
+}
+
+/* ---------- BOX MODEL VISUAL ---------- */
+.box-model-visual {
+    margin: 0.5rem 0;
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+.bm-margin {
+    background: #fde68a;
+    padding: 12px;
+    border-radius: 4px;
+    color: #92400e;
+}
+
+.bm-border {
+    background: #fcd34d;
+    padding: 10px;
+    border-radius: 3px;
+}
+
+.bm-padding {
+    background: #a5f3fc;
+    padding: 10px;
+    border-radius: 3px;
+    color: #155e75;
+}
+
+.bm-content {
+    background: var(--branco);
+    padding: 14px;
+    border-radius: 3px;
+    color: var(--texto);
+    font-weight: 600;
+}
+
+/* ---------- DICAS FINAIS ---------- */
+.dicas-finais {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.dica {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    background: var(--branco);
+    padding: 1.2rem;
+    border-radius: var(--arredondar);
+    box-shadow: var(--sombra);
+}
+
+.dica__numero {
+    flex-shrink: 0;  /* Não deixa o número encolher */
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--azul);
+    color: var(--branco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.dica p {
+    font-size: 0.9rem;
+    color: var(--texto);
+}
+
+/* ---------- RODAPÉ ---------- */
+.rodape {
+    text-align: center;
+    padding: 2rem 0;
+    background: #1e293b;
+    color: #94a3b8;
+    font-size: 0.95rem;
+    margin-top: 2rem;
+}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width: 500px) {
+    .cheatsheet {
+        grid-template-columns: 1fr;
+    }
+
+    .topo h1 { font-size: 1.5rem; }
+    .topo p { font-size: 0.95rem; }
+
+    .card { padding: 1rem; }
+    .card pre { font-size: 0.72rem; }
+}

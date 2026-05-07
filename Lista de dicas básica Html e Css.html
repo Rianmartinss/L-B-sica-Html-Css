@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheat Sheet - HTML & CSS para Iniciantes</title>
+    <link rel="stylesheet" href="Lista de dicas básica Html e Css.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="topo">
+        <div class="container">
+            <h1><i class="fa-solid fa-code"></i> Cheat Sheet HTML & CSS</h1>
+            <p>Guia rápido pra decorar os códigos mais usados. Deixa essa aba aberta e consulta sempre!</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- ========== HTML ========== -->
+        <h2 class="divisor"><i class="fa-brands fa-html5"></i> HTML - Estrutura Básica</h2>
+
+        <div class="cheatsheet">
+            <div class="card">
+                <h3>Esqueleto Obrigatório</h3>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+    content="width=device-width,
+    initial-scale=1.0"&gt;
+  &lt;title&gt;Título&lt;/title&gt;
+  &lt;link rel="stylesheet"
+    href="estilo.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  conteúdo aqui
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <p class="legenda">Decore: DOCTYPE, html, head, meta viewport, title, link css, body.</p>
+            </div>
+
+            <div class="card">
+                <h3>Tags Semânticas</h3>
+                <table>
+                    <tr><td><code>&lt;header&gt;</code></td><td>Cabeçalho</td></tr>
+                    <tr><td><code>&lt;nav&gt;</code></td><td>Menu / navegação</td></tr>
+                    <tr><td><code>&lt;main&gt;</code></td><td>Conteúdo principal</td></tr>
+                    <tr><td><code>&lt;section&gt;</code></td><td>Seção temática</td></tr>
+                    <tr><td><code>&lt;article&gt;</code></td><td>Conteúdo independente</td></tr>
+                    <tr><td><code>&lt;aside&gt;</code></td><td>Barra lateral</td></tr>
+                    <tr><td><code>&lt;footer&gt;</code></td><td>Rodapé</td></tr>
+                    <tr><td><code>&lt;div&gt;</code></td><td>Agrupador genérico (quando nenhum acima serve)</td></tr>
+                </table>
+                <p class="legenda">Use tags semânticas no lugar de div sempre que possível. Melhor pra SEO e acessibilidade.</p>
+            </div>
+
+            <div class="card">
+                <h3>Tags de Texto</h3>
+                <table>
+                    <tr><td><code>&lt;h1&gt; a &lt;h6&gt;</code></td><td>Títulos (h1 = mais importante, só 1 por página)</td></tr>
+                    <tr><td><code>&lt;p&gt;</code></td><td>Parágrafo</td></tr>
+                    <tr><td><code>&lt;span&gt;</code></td><td>Trecho inline (pra estilizar no meio do texto)</td></tr>
+                    <tr><td><code>&lt;strong&gt;</code></td><td>Negrito com importância</td></tr>
+                    <tr><td><code>&lt;em&gt;</code></td><td>Itálico com ênfase</td></tr>
+                    <tr><td><code>&lt;br&gt;</code></td><td>Quebra de linha (não usa pra espaçar!)</td></tr>
+                    <tr><td><code>&lt;hr&gt;</code></td><td>Linha horizontal divisória</td></tr>
+                    <tr><td><code>&lt;blockquote&gt;</code></td><td>Citação em bloco</td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>Listas</h3>
+                <pre><code>&lt;ul&gt;                     &lt;!-- lista com bolinha --&gt;
+  &lt;li&gt;Item 1&lt;/li&gt;
+  &lt;li&gt;Item 2&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;                     &lt;!-- lista numerada --&gt;
+  &lt;li&gt;Primeiro&lt;/li&gt;
+  &lt;li&gt;Segundo&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+                <p class="legenda">ul = unordered list (bolinhas), ol = ordered list (números), li = item da lista.</p>
+            </div>
+
+            <div class="card">
+                <h3>Imagens</h3>
+                <pre><code>&lt;img src="foto.jpg"
+     alt="Descrição da foto"
+     loading="lazy"&gt;</code></pre>
+                <p class="legenda">src = caminho da imagem. alt = descrição (obrigatório pra acessibilidade). loading="lazy" = carrega sob demanda.</p>
+            </div>
+
+            <div class="card">
+                <h3>Links</h3>
+                <pre><code>&lt;a href="pagina.html"&gt;Link interno&lt;/a&gt;
+&lt;a href="https://google.com"
+   target="_blank"
+   rel="noopener"&gt;Link externo&lt;/a&gt;
+&lt;a href="#secao"&gt;Link na mesma página&lt;/a&gt;</code></pre>
+                <p class="legenda">href = destino. target="_blank" = abre em nova aba. rel="noopener" = segurança ao abrir nova aba.</p>
+            </div>
+
+            <div class="card">
+                <h3>Formulário</h3>
+                <pre><code>&lt;form&gt;
+  &lt;label for="nome"&gt;Nome:&lt;/label&gt;
+  &lt;input type="text" id="nome"
+    placeholder="Seu nome" required&gt;
+
+  &lt;label for="email"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="email"
+    placeholder="seu@email.com" required&gt;
+
+  &lt;textarea rows="4"&gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                <p class="legenda">label for="..." conecta ao input id="...". required = campo obrigatório. Decore os types: text, email, password, number, submit.</p>
+            </div>
+        </div>
+
+        <!-- ========== CSS ========== -->
+        <h2 class="divisor"><i class="fa-brands fa-css3-alt"></i> CSS - Propriedades Essenciais</h2>
+
+        <div class="cheatsheet">
+
+            <div class="card">
+                <h3>Como Conectar CSS ao HTML</h3>
+                <pre><code>&lt;!-- 1. Arquivo externo (MELHOR) --&gt;
+&lt;link rel="stylesheet" href="estilo.css"&gt;
+
+&lt;!-- 2. Dentro do HTML (só pra testes) --&gt;
+&lt;style&gt;
+  body { background: red; }
+&lt;/style&gt;
+
+&lt;!-- 3. Na própria tag (evite!) --&gt;
+&lt;p style="color: blue;"&gt;texto&lt;/p&gt;</code></pre>
+                <p class="legenda">Sempre use arquivo externo. Mantém HTML limpo e CSS reutilizável.</p>
+            </div>
+
+            <div class="card">
+                <h3>Seletores - Como "chamar" os elementos</h3>
+                <pre><code>/* Por tag */
+p { color: red; }
+
+/* Por classe (MAIS USADO) */
+.titulo { font-size: 2rem; }
+
+/* Por id (evite pra estilo, use pra js) */
+#unico { background: blue; }
+
+/* Múltiplos seletores */
+h1, h2, h3 { font-weight: bold; }
+
+/* Filho direto */
+.menu > li { display: inline; }
+
+/* Descendente (qualquer nível) */
+.card p { color: gray; }
+
+/* Hover (mouse em cima) */
+.botao:hover { background: blue; }</code></pre>
+                <p class="legenda">Classe (.) é o mais importante. Decore: .classe, #id, tag, :hover, :focus, ::after, ::before.</p>
+            </div>
+
+            <div class="card">
+                <h3>Box Model (Modelo de Caixa)</h3>
+                <pre><code>.caixa {
+  /* Conteúdo */
+  width: 200px;
+  height: 100px;
+
+  /* Espaço interno */
+  padding: 20px;
+
+  /* Borda */
+  border: 2px solid black;
+
+  /* Espaço externo */
+  margin: 30px;
+}</code></pre>
+                <div class="box-model-visual">
+                    <div class="bm-margin">margin
+                        <div class="bm-border">border
+                            <div class="bm-padding">padding
+                                <div class="bm-content">conteúdo</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="legenda">Ordem: conteúdo → padding → border → margin. Use box-sizing: border-box pra incluir padding/border na largura total.</p>
+            </div>
+
+            <div class="card">
+                <h3>Cores e Fundo</h3>
+                <pre><code>/* Cor do texto */
+color: #2563eb;
+color: rgb(37, 99, 235);
+color: rgba(37, 99, 235, 0.5); /* com transparência */
+
+/* Fundo */
+background-color: #f0f0f0;
+background: linear-gradient(
+  90deg, red, blue);   /* degradê */
+background-image: url("fundo.jpg");
+background-size: cover;      /* cobre tudo */
+background-position: center;</code></pre>
+            </div>
+
+            <div class="card">
+                <h3>Texto e Fonte</h3>
+                <pre><code>font-family: 'Segoe UI', sans-serif;
+font-size: 16px;        /* ou 1rem */
+font-weight: bold;      /* ou 700, 600 */
+font-weight: 400;       /* normal */
+line-height: 1.6;       /* altura da linha */
+text-align: center;     /* left, right, justify */
+text-decoration: none;  /* tira sublinhado */
+text-transform: uppercase;
+letter-spacing: 0.5px;  /* espaço entre letras */</code></pre>
+                <p class="legenda">1rem = 16px (tamanho base do navegador). Use rem no lugar de px pra fontes responsivas.</p>
+            </div>
+
+            <div class="card">
+                <h3>Display (a propriedade mais importante)</h3>
+                <pre><code>display: block;     /* ocupa a linha toda (div, p) */
+display: inline;    /* fica na mesma linha (span) */
+display: inline-block; /* inline que aceita width/height */
+display: flex;      /* layout flexível (MAIS USADO) */
+display: grid;      /* layout em grade */
+display: none;      /* esconde o elemento */</code></pre>
+                <p class="legenda">Decore: block (empilha), inline (lado a lado), flex (alinhamento moderno), grid (colunas/linhas), none (esconde).</p>
+            </div>
+
+            <div class="card">
+                <h3>Flexbox - Alinhamento Moderno</h3>
+                <pre><code>.container {
+  display: flex;
+  justify-content: center;  /* horizontal */
+    /* center, space-between, space-around */
+  align-items: center;      /* vertical */
+    /* center, flex-start, flex-end, stretch */
+  gap: 16px;                /* espaço entre itens */
+  flex-wrap: wrap;          /* quebra linha se não couber */
+}
+
+.item {
+  flex: 1;  /* ocupa espaço igual aos irmãos */
+}</code></pre>
+                <p class="legenda">Flexbox é a ferramenta nº 1 pra alinhar coisas. Decore: display:flex + justify-content + align-items + gap.</p>
+            </div>
+
+            <div class="card">
+                <h3>Grid - Layout em Colunas</h3>
+                <pre><code>.container {
+  display: grid;
+  grid-template-columns:
+    repeat(3, 1fr);  /* 3 colunas iguais */
+  gap: 20px;
+}</code></pre>
+                <pre><code>/* Ou medidas fixas */
+grid-template-columns:
+  200px 1fr 300px;  /* fixo, flexível, fixo */
+
+/* Atalho pra linhas */
+grid-template-rows: auto 1fr auto;</code></pre>
+                <p class="legenda">Grid é pra layout de página inteira. Flexbox é pra alinhar itens dentro de um container.</p>
+            </div>
+
+            <div class="card">
+                <h3>Espaçamento: Padding e Margin</h3>
+                <pre><code>/* 1 valor = todos os lados */
+padding: 20px;
+margin: 10px;
+
+/* 2 valores = topo/baixo  laterais */
+padding: 10px 20px;
+
+/* 4 valores = topo direita baixo esquerda */
+margin: 10px 20px 30px 40px;
+
+/* Lados específicos */
+padding-top: 20px;
+margin-bottom: 15px;</code></pre>
+                <p class="legenda">Regra: padding = espaço interno (dentro da borda). margin = espaço externo (fora da borda).</p>
+            </div>
+
+            <div class="card">
+                <h3>Bordas e Cantos Arredondados</h3>
+                <pre><code>border: 2px solid #333;
+border-bottom: 3px dashed red;
+border-radius: 8px;        /* todos os cantos */
+border-radius: 50%;        /* círculo (elemento quadrado) */
+border-radius: 10px 0 10px 0; /* cada canto diferente */</code></pre>
+            </div>
+
+            <div class="card">
+                <h3>Sombras</h3>
+                <pre><code>/* Sombra de caixa */
+box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+/*      x  y   blur  cor          */
+
+/* Sombra de texto */
+text-shadow: 1px 1px 2px black;</code></pre>
+                <p class="legenda">box-shadow: deslocamento-X deslocamento-Y desfoque cor. Use rgba pra sombras suaves com transparência.</p>
+            </div>
+
+            <div class="card">
+                <h3>Posicionamento</h3>
+                <pre><code>position: relative;  /* relativo a si mesmo */
+position: absolute;  /* relativo ao pai com position */
+position: fixed;     /* fixo na tela (não some com scroll) */
+position: sticky;    /* gruda no topo ao scrollar */
+
+/* Exemplo comum: */
+.pai { position: relative; }
+.filho {
+  position: absolute;
+  top: 0;
+  right: 0;
+}</code></pre>
+                <p class="legenda">relative = pai de referência. absolute = posiciona em relação ao pai. fixed = não sai da tela. sticky = gruda.</p>
+            </div>
+
+            <div class="card">
+                <h3>Transições e Animações</h3>
+                <pre><code>/* Transição suave no hover */
+.botao {
+  background: blue;
+  transition: all 0.3s ease;
+}
+.botao:hover {
+  background: darkblue;
+  transform: scale(1.05);  /* aumenta 5% */
+  transform: translateY(-2px); /* sobe 2px */
+}</code></pre>
+                <p class="legenda">transition: o-que-animar duração curva. transform: move/escala/gira sem afetar o layout ao redor.</p>
+            </div>
+
+            <div class="card">
+                <h3>Media Queries (Responsivo)</h3>
+                <pre><code>/* Celular */
+@media (max-width: 600px) {
+  .container {
+    flex-direction: column;
+  }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  body { background: #111; color: #eee; }
+}</code></pre>
+                <p class="legenda">Sempre coloque as @media no FINAL do CSS. Pense "mobile first": comece pelo celular, adapte pra telas maiores.</p>
+            </div>
+
+            <div class="card">
+                <h3>Variáveis CSS (Custom Properties)</h3>
+                <pre><code>:root {
+  --cor-principal: #2563eb;
+  --espaco: 20px;
+  --fonte: 'Segoe UI', sans-serif;
+}
+
+.botao {
+  background: var(--cor-principal);
+  padding: var(--espaco);
+  font-family: var(--fonte);
+}</code></pre>
+                <p class="legenda">Declara no :root, usa com var(--nome). Trocar a cor em 1 lugar muda no site inteiro.</p>
+            </div>
+
+            <div class="card">
+                <h3>Reset / Normalize</h3>
+                <pre><code>/* Coloque SEMPRE no topo do CSS */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a { text-decoration: none; }
+ul { list-style: none; }</code></pre>
+                <p class="legenda">Reset remove margens e paddings padrão do navegador. box-sizing: border-box é a regra de ouro.</p>
+            </div>
+
+        </div>
+
+        <!-- ========== DICAS FINAIS ========== -->
+        <h2 class="divisor"><i class="fa-solid fa-star"></i> Dicas pra Decorar</h2>
+
+        <div class="dicas-finais">
+            <div class="dica">
+                <span class="dica__numero">1</span>
+                <p><strong>Digite, não copie.</strong> Escrever o código na mão (mesmo olhando) fixa muito mais do que Ctrl+C Ctrl+V.</p>
+            </div>
+            <div class="dica">
+                <span class="dica__numero">2</span>
+                <p><strong>Entenda, não decore.</strong> Saber o que cada propriedade FAZ é mais importante que decorar o nome dela.</p>
+            </div>
+            <div class="dica">
+                <span class="dica__numero">3</span>
+                <p><strong>Pratique todo dia.</strong> 30 minutos de código por dia &gt; 5 horas no sábado. Consistência é tudo.</p>
+            </div>
+            <div class="dica">
+                <span class="dica__numero">4</span>
+                <p><strong>Use o inspetor.</strong> F12 no navegador > aba "Elements". Mexa no CSS ao vivo e veja o que acontece.</p>
+            </div>
+            <div class="dica">
+                <span class="dica__numero">5</span>
+                <p><strong>Deixe essa página aberta.</strong> Usa como colinha rápida enquanto estiver estudando.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="rodape">
+        <p>Cheat Sheet HTML & CSS — Salva nos favoritos (Ctrl+D) e bons estudos!</p>
+    </footer>
+
+</body>
+</html>
